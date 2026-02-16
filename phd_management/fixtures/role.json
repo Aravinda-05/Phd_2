@@ -2,16 +2,19 @@
     {
         "doctype": "Role",
         "name": "PhD Student",
-        "role_name": "PhD Student"
+        "role_name": "PhD Student",
+        "desk_access": 1
     },
     {
         "doctype": "Role",
         "name": "PhD Supervisor",
-        "role_name": "PhD Supervisor"
+        "role_name": "PhD Supervisor",
+        "desk_access": 1
     },
     {
         "doctype": "Role",
         "name": "PhD Coordinator",
-        "role_name": "PhD Coordinator"
+        "role_name": "PhD Coordinator",
+        "desk_access": 1
     }
 ]
