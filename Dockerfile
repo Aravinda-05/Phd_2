@@ -5,7 +5,12 @@ RUN apt-get update && apt-get install -y git
 USER frappe
 
 # Install the app
-RUN bench get-app phd_management https://github.com/Aravinda-05/phd-lifecycle-system
+# RUN bench get-app phd_management https://github.com/Aravinda-05/phd-lifecycle-system
+COPY . /home/frappe/frappe-bench/apps/phd_management
+USER root
+RUN chown -R frappe:frappe /home/frappe/frappe-bench/apps/phd_management
+USER frappe
+RUN pip install -e /home/frappe/frappe-bench/apps/phd_management
 
 # Build assets
 RUN bench build

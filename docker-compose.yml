@@ -5,6 +5,7 @@ services:
     build: .
     volumes:
       - sites:/home/frappe/frappe-bench/sites
+      - .:/home/frappe/frappe-bench/apps/phd_management
     ports:
       - "8000:8000"
     command:
@@ -12,8 +13,6 @@ services:
       - serve
       - --port
       - "8000"
-      - --host
-      - "0.0.0.0"
     depends_on:
       - db
       - redis-queue
@@ -27,10 +26,14 @@ services:
       - MYSQL_DATABASE=frappe
     volumes:
       - db-data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
 
   redis-queue:
     image: redis:6.2-alpine
-  
+
   redis-cache:
     image: redis:6.2-alpine
 

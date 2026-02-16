@@ -1,5 +1,6 @@
 {
     "actions": [],
+    "autoname": "naming_series:naming_series",
     "creation": "2024-05-21 12:00:00.000000",
     "doctype": "DocType",
     "engine": "InnoDB",
@@ -9,8 +10,10 @@
         "last_name",
         "email",
         "department",
+        "supervisor",
         "date_of_admission",
-        "naming_series"
+        "naming_series",
+        "workflow_state"
     ],
     "fields": [
         {
@@ -46,6 +49,12 @@
             "options": "Department"
         },
         {
+            "fieldname": "supervisor",
+            "fieldtype": "Link",
+            "label": "Supervisor",
+            "options": "Supervisor"
+        },
+        {
             "fieldname": "date_of_admission",
             "fieldtype": "Date",
             "label": "Date of Admission",
@@ -56,6 +65,13 @@
             "fieldtype": "Select",
             "label": "Naming Series",
             "options": "PHD-.YYYY.-.####"
+        },
+        {
+            "fieldname": "workflow_state",
+            "fieldtype": "Link",
+            "label": "Status",
+            "options": "Workflow State",
+            "read_only": 1
         }
     ],
     "index_web_pages_for_search": 1,

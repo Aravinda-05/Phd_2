@@ -31,15 +31,15 @@ class ThesisSubmission(Document):
 		# Better: Fetch supervisor from the Student -> Supervisor link
 		# In Student DocType, we don't have a direct link to Supervisor Email, we have a link to 'Supervisor' doctype.
 		# Let's fetch it properly.
-		supervisor_id = frappe.db.get_value("Student", self.student, "supervisor")
-		if supervisor_id:
-			supervisor_email = frappe.db.get_value("Supervisor", supervisor_id, "email") # Supervisor DocType needs email field? 
-			# Wait, in Sprint 1 we didn't add 'email' to Supervisor DocType. We need to add it or assume it exists.
-			# Let's assume we need to add it. For now, I'll write the logic assuming it's there.
-			
-			if supervisor_email:
-				frappe.sendmail(
-					recipients=[supervisor_email],
-					subject=f"New Thesis Submission: {self.thesis_title}",
-					message=f"Student {student_name} has submitted a thesis titled '{self.thesis_title}'. Please review it in the system."
-				)
+			# if supervisor_email:
+			# 	try:
+			# 		frappe.sendmail(
+			# 			recipients=[supervisor_email],
+			# 			subject=f"New Thesis Submission: {self.thesis_title}",
+			# 			message=f"Student {student_name} has submitted a thesis titled '{self.thesis_title}'. Please review it in the system."
+			# 		)
+			# 	except frappe.OutgoingEmailError:
+			# 		# Log error but don't stop the transaction if email isn't configured in dev env
+			# 		frappe.msgprint("Warning: Email could not be sent. Please configure Email Account settings.", indicator="orange")
+			# 	except Exception:
+			# 		frappe.log_error("Failed to send thesis submission email")
